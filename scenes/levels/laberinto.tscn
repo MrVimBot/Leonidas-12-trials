@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/minotauro.tscn" id="7_qtlcw"]
 [ext_resource type="PackedScene" path="res://scenes/entorno/reja.tscn" id="8_443m7"]
 [ext_resource type="PackedScene" path="res://scenes/entorno/barrera_mision.tscn" id="9_6w024"]
-[ext_resource type="Resource" path="res://resources/dialogues/leonidas_fin_demo.tres" id="10_m8byy"]
+[ext_resource type="Resource" path="res://resources/dialogues/leonidas_inframundo_cerrado.tres" id="10_m8byy"]
 [ext_resource type="PackedScene" path="res://scenes/cinematics/escena_minotauro.tscn" id="11_whbql"]
 [ext_resource type="Texture2D" path="res://resources/luces/luz_radial.tres" id="12_lrk7a"]
 [ext_resource type="Script" uid="uid://7g6ylv6oeepx" path="res://scripts/entorno/luz_antorcha.gd" id="13_pruyl"]
@@ -20,6 +20,9 @@ size = Vector2(38, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7fl1"]
 size = Vector2(80, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_infra"]
+size = Vector2(36, 12)
 
 [node name="Laberinto" type="Node2D" unique_id=234779637 node_paths=PackedStringArray("suelo")]
 y_sort_enabled = true
@@ -78,15 +81,15 @@ ancho = 50.0
 [node name="Eventos" type="Node2D" parent="Objetos" unique_id=960974154]
 y_sort_enabled = true
 
-[node name="BarreraFinDemo" parent="Objetos/Eventos" unique_id=119342482 instance=ExtResource("9_6w024")]
+[node name="BarreraInframundo" parent="Objetos/Eventos" unique_id=119342482 instance=ExtResource("9_6w024")]
 position = Vector2(146, 522)
-requisito = 3
+requisito = 4
 dialogo = ExtResource("10_m8byy")
 dialogo_repetido = null
 direccion_retroceso = Vector2(0, -1)
 destello = false
 
-[node name="Forma" parent="Objetos/Eventos/BarreraFinDemo" index="0"]
+[node name="Forma" parent="Objetos/Eventos/BarreraInframundo" index="0"]
 shape = SubResource("RectangleShape2D_ywsrt")
 
 [node name="EscenaMinotauro" parent="Objetos/Eventos" unique_id=275253185 node_paths=PackedStringArray("minotauro", "rejas", "oscuridad", "antorchas", "punto_salida") instance=ExtResource("11_whbql")]
@@ -1100,4 +1103,13 @@ shape = SubResource("RectangleShape2D_d7fl1")
 [node name="PuntoSalida" type="Marker2D" parent="." unique_id=518053888]
 position = Vector2(145, 500)
 
-[editable path="Objetos/Eventos/BarreraFinDemo"]
+[node name="SalidaInframundo" type="Area2D" parent="." unique_id=518053999]
+position = Vector2(146, 526)
+script = ExtResource("14_2r8uo")
+zona_destino = "res://scenes/levels/pasillo_cancerbero.tscn"
+entrada_destino = "desde_laberinto"
+
+[node name="Forma" type="CollisionShape2D" parent="SalidaInframundo" unique_id=518054000]
+shape = SubResource("RectangleShape2D_infra")
+
+[editable path="Objetos/Eventos/BarreraInframundo"]

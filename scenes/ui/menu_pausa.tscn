@@ -172,7 +172,8 @@ Pirueta: Espacio / K
 Interactuar: E / L
 Libro: I
 Cambiar página: Q / R
-Pausa: Esc"
+Pausa: Esc
+Pantalla completa: F11"
 
 [node name="ListaMando" type="GridContainer" parent="Raiz/Lienzo/Hoja/PanelControles/VBox"]
 unique_name_in_owner = true

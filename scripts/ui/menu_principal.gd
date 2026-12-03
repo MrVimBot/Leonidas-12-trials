@@ -22,6 +22,13 @@ extends Control
 ## del mando; ver el mapa de entradas) pulsa el botón con foco: lo hace la GUI de Godot, sin código aquí.
 ## El ratón también funciona (pasar por encima = seleccionar).
 ##
+## Jefes: `PantallaJefes` (en la escena) lista los jefes; elegir uno empieza una partida aparte
+## directamente en su pelea, con lo que tendría Leonidas al llegar jugando la historia (corazones
+## extra, cabeza de piedra, cuerno...): lo prepara su `AccesoJefe` (`jefes`, en el orden de los
+## botones; cada botón pasa su índice en la conexión de la escena). Esa partida no se guarda
+## (`EstadoJuego.modo_jefes`). Ares sale desactivado: su nivel no existe todavía.
+## `ui_cancel`/`pausa` o «Volver» vuelven al menú.
+##
 ## Créditos: `PantallaCreditos` (en la escena, con el texto en `TextoCreditos` para que el equipo
 ## lo edite desde el Inspector). Solo fuentes y plugins (decidido el 2026-11-18): la licencia de
 ## Gravity (CC BY 4.0) y la de Controller Icons (MIT) obligan a nombrarlos dentro del juego.
@@ -30,14 +37,24 @@ extends Control
 
 @export_file("*.tscn") var escena_jugar := "res://scenes/cinematics/cinematica_inicial.tscn"
 @export_file("*.tscn") var escena_continuar := "res://game.tscn"
+## Escena de la partida al elegir un jefe (empieza en la zona de su `AccesoJefe`).
+@export_file("*.tscn") var escena_jefe := "res://game.tscn"
+## Accesos de la pantalla Jefes, en el orden de sus botones (índice = `binds` de cada botón).
+@export var jefes: Array[AccesoJefe] = []
 @export var duracion_fundido := 0.5
 ## Segundos que tarda la vista en bajar del cielo hasta Leonidas (0 = sin movimiento, ya abajo).
 @export var duracion_pan := 9.0
 ## Píxeles que se desplaza el texto de los créditos por pulsación de arriba/abajo.
 @export var paso_desplazamiento := 16
 
+## Al volver del final de la demo (`PantallaFin`) el menú se abre con los créditos a la vista.
+## Estática: la pone quien cambia de escena y este menú la consume en su `_ready`.
+static var abrir_creditos := false
+
 ## True mientras se ven los créditos.
 var viendo_creditos := false
+## True mientras se ve la lista de jefes.
+var viendo_jefes := false
 
 var _eligiendo := true
 ## Texto del botón «Volver» tal como está en la escena, con su marcador `{volver}`.
@@ -48,6 +65,10 @@ var _plantilla_volver := ""
 @onready var boton_jugar: Button = %Jugar
 @onready var boton_salir: Button = %Salir
 @onready var boton_creditos: Button = %Creditos
+@onready var boton_jefes: Button = %Jefes
+@onready var pantalla_jefes: Control = %PantallaJefes
+@onready var botones_jefes: BotonesConMarca = %BotonesJefes
+@onready var boton_medusa: Button = %Medusa
 @onready var pantalla_creditos: Control = %PantallaCreditos
 @onready var desplazamiento: ScrollContainer = %Desplazamiento
 @onready var texto_creditos: Label = %TextoCreditos
@@ -78,6 +99,9 @@ func _ready() -> void:
 	botones.actualizar_marcas()
 	negro.color.a = 1.0
 	create_tween().tween_property(negro, ^"color:a", 0.0, duracion_fundido)
+	if abrir_creditos:
+		abrir_creditos = false
+		_mostrar_creditos()
 	_bajar_fondo()
 
 
@@ -139,6 +163,42 @@ func _empezar_partida() -> void:
 	get_tree().change_scene_to_file(escena_jugar)
 
 
+func _mostrar_jefes() -> void:
+	if not _eligiendo:
+		return
+	viendo_jefes = true
+	panel.visible = false # al ocultarse, el botón con foco lo suelta
+	titulo.visible = false
+	pantalla_jefes.visible = true
+	boton_medusa.grab_focus()
+	botones_jefes.actualizar_marcas()
+
+
+func _volver_de_jefes() -> void:
+	if not viendo_jefes or not _eligiendo:
+		return
+	viendo_jefes = false
+	SonidosUI.volver()
+	pantalla_jefes.visible = false
+	panel.visible = true
+	titulo.visible = true
+	boton_jefes.grab_focus()
+	botones.actualizar_marcas()
+
+
+## Botón de un jefe (señal `pressed` con su índice en `jefes`, conectada en la escena).
+func _elegir_jefe(indice: int) -> void:
+	if indice < 0 or indice >= jefes.size() or jefes[indice] == null:
+		push_error("MenuPrincipal: no hay AccesoJefe para el índice %d" % indice)
+		return
+	_fundir_y(_empezar_jefe.bind(jefes[indice]))
+
+
+func _empezar_jefe(acceso: AccesoJefe) -> void:
+	acceso.preparar() # partida aparte, ya en la zona del jefe (Game consume lugar_cargado)
+	get_tree().change_scene_to_file(escena_jefe)
+
+
 func _mostrar_creditos() -> void:
 	if not _eligiendo:
 		return
@@ -164,6 +224,11 @@ func _volver_de_creditos() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if viendo_jefes:
+		if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pausa"):
+			get_viewport().set_input_as_handled()
+			_volver_de_jefes()
+		return
 	if not viendo_creditos:
 		return
 	if event.is_action_pressed(&"ui_accept") or event.is_action_pressed(&"ui_cancel") \
@@ -187,6 +252,6 @@ func _salir() -> void:
 
 
 func _bloquear_botones() -> void:
-	for b: Button in botones.get_children():
+	for b: Button in botones.get_children() + botones_jefes.get_children():
 		b.disabled = true
 		b.focus_mode = Control.FOCUS_NONE

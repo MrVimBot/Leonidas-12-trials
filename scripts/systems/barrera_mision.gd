@@ -11,14 +11,18 @@ extends Area2D
 ##   MINOTAURO  los sabios den la misión del Minotauro (`EstadoJuego.mision_empezada(
 ##              MISION_DERROTAR_MINOTAURO)`). En la orilla de la isla, al sur de la cueva, antes
 ##              de la salida al laberinto (resources/dialogues/leonidas_orilla_sur.tres).
-##   FIN_DEMO   siempre cerrada: el camino sigue en el guion pero no en la demo (salida de
-##              abajo del laberinto, resources/dialogues/leonidas_fin_demo.tres).
+##   FIN_DEMO   siempre cerrada: el camino sigue en el guion pero no en la demo. Ya no se usa
+##              (la salida de abajo del laberinto pasó a INFRAMUNDO); se queda para cerrar otra.
+##   INFRAMUNDO el Minotauro esté vencido (`EstadoJuego.minotauro_derrotado`). Salida de abajo
+##              del laberinto, antes del portal al Inframundo (nivel 4,
+##              resources/dialogues/leonidas_inframundo_cerrado.tres).
 ## Necesita un CollisionShape2D hijo que tape todo el hueco por el que se podría pasar.
 ## La primera vez sale `dialogo`; después `dialogo_repetido`. Las barreras de MISION
 ## comparten el contador `EstadoJuego.avisos_zeus`; las de VOLTERETA cuentan aparte.
 ## Textos PROVISIONALES.
 
-enum Requisito { MISION, VOLTERETA, MINOTAURO, FIN_DEMO }
+## Los valores se guardan como números en las escenas: añadir al final, no reordenar.
+enum Requisito { MISION, VOLTERETA, MINOTAURO, FIN_DEMO, INFRAMUNDO }
 
 @export var requisito := Requisito.MISION
 
@@ -63,6 +67,8 @@ func _cerrada() -> bool:
 			return not EstadoJuego.mision_empezada(EstadoJuego.MISION_DERROTAR_MINOTAURO)
 		Requisito.FIN_DEMO:
 			return true
+		Requisito.INFRAMUNDO:
+			return not EstadoJuego.minotauro_derrotado
 	return not EstadoJuego.mision_recibida
 
 

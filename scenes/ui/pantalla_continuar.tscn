@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b02t1hm48boo4" path="res://scripts/ui/fila_corazones.gd" id="6_cor"]
 [ext_resource type="Texture2D" uid="uid://c10em02y61270" path="res://assets/ui/provisional/icono_cabeza_piedra.png" id="7_cab"]
 [ext_resource type="Texture2D" uid="uid://36kiye46xuph" path="res://assets/ui/inventario/objetos/icono_cuerno.png" id="8_cue"]
+[ext_resource type="Texture2D" path="res://assets/ui/provisional/icono_cancerbero.png" id="9_can"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nada"]
 
@@ -35,7 +36,8 @@ theme = SubResource("Theme_continuar")
 script = ExtResource("1_pan")
 trofeos = Dictionary[StringName, Texture2D]({
 &"medusa_derrotada": ExtResource("7_cab"),
-&"minotauro_derrotado": ExtResource("8_cue")
+&"minotauro_derrotado": ExtResource("8_cue"),
+&"cancerbero_derrotado": ExtResource("9_can")
 })
 
 [node name="FondoOscuro" type="ColorRect" parent="."]

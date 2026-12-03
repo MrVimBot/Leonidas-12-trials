@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://c644qbi7nwhwy" path="res://assets/backgrounds/menu/titulo.png" id="4_tit"]
 [ext_resource type="Script" uid="uid://3hmg0e7idvhx" path="res://scripts/ui/botones_con_marca.gd" id="3_bot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pantalla_continuar.tscn" id="5_con"]
+[ext_resource type="Script" uid="uid://dyp8kyxhso3tf" path="res://scripts/systems/acceso_jefe.gd" id="6_acc"]
+[ext_resource type="Resource" path="res://resources/jefes/medusa.tres" id="7_med"]
+[ext_resource type="Resource" path="res://resources/jefes/minotauro.tres" id="8_min"]
+[ext_resource type="Resource" path="res://resources/jefes/cancerbero.tres" id="9_can"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_boton"]
 
@@ -72,6 +76,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_menu")
 script = ExtResource("1_men")
+jefes = Array[ExtResource("6_acc")]([ExtResource("7_med"), ExtResource("8_min"), ExtResource("9_can")])
 
 [node name="VentanaFondo" type="Control" parent="." unique_id=967837948]
 clip_contents = true
@@ -144,6 +149,12 @@ layout_mode = 2
 text = "Jugar"
 alignment = 0
 
+[node name="Jefes" type="Button" parent="Panel/Botones" unique_id=1873304419]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jefes"
+alignment = 0
+
 [node name="Creditos" type="Button" parent="Panel/Botones" unique_id=310831098]
 unique_name_in_owner = true
 layout_mode = 2
@@ -206,6 +217,65 @@ size_flags_horizontal = 4
 focus_mode = 0
 text = "Volver"
 
+[node name="PantallaJefes" type="CenterContainer" parent="." unique_id=1873304420]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelJefes" type="PanelContainer" parent="PantallaJefes" unique_id=1873304421]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PantallaJefes/PanelJefes" unique_id=1873304422]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Titulo" type="Label" parent="PantallaJefes/PanelJefes/VBox" unique_id=1873304423]
+layout_mode = 2
+text = "Jefes"
+horizontal_alignment = 1
+
+[node name="BotonesJefes" type="VBoxContainer" parent="PantallaJefes/PanelJefes/VBox" unique_id=1873304424]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_bot")
+
+[node name="Medusa" type="Button" parent="PantallaJefes/PanelJefes/VBox/BotonesJefes" unique_id=1873304425]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../VolverJefes")
+text = "Medusa"
+alignment = 0
+
+[node name="Minotauro" type="Button" parent="PantallaJefes/PanelJefes/VBox/BotonesJefes" unique_id=1873304426]
+layout_mode = 2
+text = "Minotauro"
+alignment = 0
+
+[node name="Cancerbero" type="Button" parent="PantallaJefes/PanelJefes/VBox/BotonesJefes" unique_id=1873304427]
+layout_mode = 2
+text = "Cancerbero"
+alignment = 0
+
+[node name="Ares" type="Button" parent="PantallaJefes/PanelJefes/VBox/BotonesJefes" unique_id=1873304428]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.176, 0.106, 0.078, 0.45)
+disabled = true
+text = "Ares (próximamente)"
+alignment = 0
+
+[node name="VolverJefes" type="Button" parent="PantallaJefes/PanelJefes/VBox/BotonesJefes" unique_id=1873304429]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Medusa")
+text = "Volver"
+alignment = 0
+
 [node name="PantallaContinuar" parent="." instance=ExtResource("5_con")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -225,8 +295,13 @@ color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="Panel/Botones/Continuar" to="." method="_continuar"]
 [connection signal="pressed" from="Panel/Botones/Jugar" to="." method="_jugar"]
+[connection signal="pressed" from="Panel/Botones/Jefes" to="." method="_mostrar_jefes"]
 [connection signal="pressed" from="Panel/Botones/Creditos" to="." method="_mostrar_creditos"]
 [connection signal="pressed" from="Panel/Botones/Salir" to="." method="_salir"]
 [connection signal="pressed" from="PantallaCreditos/PanelCreditos/VBox/Volver" to="." method="_volver_de_creditos"]
 [connection signal="continuar_pedido" from="PantallaContinuar" to="." method="_continuar_partida"]
 [connection signal="volver_pedido" from="PantallaContinuar" to="." method="_volver_de_continuar"]
+[connection signal="pressed" from="PantallaJefes/PanelJefes/VBox/BotonesJefes/Medusa" to="." method="_elegir_jefe" binds= [0]]
+[connection signal="pressed" from="PantallaJefes/PanelJefes/VBox/BotonesJefes/Minotauro" to="." method="_elegir_jefe" binds= [1]]
+[connection signal="pressed" from="PantallaJefes/PanelJefes/VBox/BotonesJefes/Cancerbero" to="." method="_elegir_jefe" binds= [2]]
+[connection signal="pressed" from="PantallaJefes/PanelJefes/VBox/BotonesJefes/VolverJefes" to="." method="_volver_de_jefes"]

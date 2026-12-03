@@ -39,6 +39,7 @@ golpe al suelo con aviso donde está Leonidas (4 cuartos), CLAVADA, 2 cíclopes 
 `prueba_medusa` (combate completo con la Medusa y la `EscenaMedusa` de `cueva_jefe`: encuentro con la salida cerrada,
 barra de vida (gris con cíclopes), espadazo, segunda fase, derrota con la cabeza de piedra y el corazón extra (vida 16),
 guardar y cargar con Medusa ya derrotada, y morir a mitad: el combate se reinicia, también reapareciendo dentro) y
+`prueba_menu_jefes` (menú «Jefes»: lista, foco, Esc, y para cada jefe la partida preparada —zona, corazones, objetos, misiones, sin guardar— y que su combate empieza) y
 `prueba_animaciones` (compara con `referencias/animaciones.txt`; si la artista cambia sprites,
 regenerarla a propósito con `... -- prueba_animaciones generar`).
 

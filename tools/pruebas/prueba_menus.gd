@@ -76,13 +76,13 @@ func _caso_b() -> void:
 	await ticks(3)
 	menu.boton_continuar.visible = true # no hay partida guardada en la prueba
 	var cuenta := {}
-	for b: Button in [menu.boton_continuar, menu.boton_jugar, menu.boton_creditos, menu.boton_salir]:
+	for b: Button in [menu.boton_continuar, menu.boton_jugar, menu.boton_jefes, menu.boton_creditos, menu.boton_salir]:
 		for c: Dictionary in b.pressed.get_connections():
 			b.pressed.disconnect(c["callable"] as Callable)
 		cuenta[b] = 0
 		b.pressed.connect(func() -> void: cuenta[b] += 1)
 	ok("b) arranca con foco en un botón", get_viewport().gui_get_focus_owner() is Button)
-	for b: Button in [menu.boton_continuar, menu.boton_jugar, menu.boton_creditos, menu.boton_salir]:
+	for b: Button in [menu.boton_continuar, menu.boton_jugar, menu.boton_jefes, menu.boton_creditos, menu.boton_salir]:
 		for forma: Array in ACEPTAR:
 			b.grab_focus()
 			await ticks(1)
@@ -93,9 +93,9 @@ func _caso_b() -> void:
 	menu.boton_jugar.grab_focus()
 	await ticks(1)
 	await pulsar_tecla(KEY_DOWN)
-	ok("b) abajo: Jugar → Créditos", get_viewport().gui_get_focus_owner() == menu.boton_creditos)
+	ok("b) abajo: Jugar → Jefes", get_viewport().gui_get_focus_owner() == menu.boton_jefes)
 	await pulsar_tecla(KEY_UP)
-	ok("b) arriba: Créditos → Jugar", get_viewport().gui_get_focus_owner() == menu.boton_jugar)
+	ok("b) arriba: Jefes → Jugar", get_viewport().gui_get_focus_owner() == menu.boton_jugar)
 	menu.boton_continuar.visible = false
 	menu.boton_jugar.grab_focus()
 	await pulsar_tecla(KEY_UP)

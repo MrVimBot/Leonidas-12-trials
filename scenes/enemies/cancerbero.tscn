@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemigo_pintado.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/cancerbero.gd" id="2_cer"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/cancerbero.tres" id="3_spr"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ataque_zona.tscn" id="4_zon"]
+[ext_resource type="PackedScene" uid="uid://c7k2m9xq4ndpa" path="res://scenes/entorno/zona_dialogo.tscn" id="5_dia"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_medusa_invocar.tres" id="sfx_rugido"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_tiburon_embiste.tres" id="sfx_embestida"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_medusa_golpe_suelo.tres" id="sfx_choque"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_gamba_muerde.tres" id="sfx_mordida"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_medusa_lanzar.tres" id="sfx_fuego"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx_seta_explota.tres" id="sfx_explosion"]
+
+[sub_resource type="RectangleShape2D" id="Shape_cuerpo"]
+size = Vector2(30, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurtbox"]
+size = Vector2(40, 64)
+
+[sub_resource type="RectangleShape2D" id="Shape_contacto"]
+size = Vector2(36, 20)
+
+[sub_resource type="CircleShape2D" id="Shape_charla"]
+radius = 40.0
+
+[node name="Cancerbero" node_paths=PackedStringArray("sonido_rugido", "sonido_embestida", "sonido_choque", "sonido_mordida", "sonido_fuego", "sonido_explosion") instance=ExtResource("1_base")]
+script = ExtResource("2_cer")
+escena_zona = ExtResource("4_zon")
+sonido_rugido = NodePath("SonidoRugido")
+sonido_embestida = NodePath("SonidoEmbestida")
+sonido_choque = NodePath("SonidoChoque")
+sonido_mordida = NodePath("SonidoMordida")
+sonido_fuego = NodePath("SonidoFuego")
+sonido_explosion = NodePath("SonidoExplosion")
+
+[node name="Sombra" parent="." index="0"]
+tamano = Vector2i(44, 10)
+
+[node name="Sprite" parent="." index="1"]
+texture_filter = 0
+scale = Vector2(1, 1)
+sprite_frames = ExtResource("3_spr")
+animation = &"idle"
+offset = Vector2(0, -39.5)
+
+[node name="Colision" parent="." index="2"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_cuerpo")
+
+[node name="Forma" parent="Hurtbox" index="0"]
+position = Vector2(0, -36)
+shape = SubResource("Shape_hurtbox")
+
+[node name="Contacto" parent="." index="4"]
+danio = 2
+
+[node name="Forma" parent="Contacto" index="0"]
+position = Vector2(0, -10)
+shape = SubResource("Shape_contacto")
+
+[node name="Movimiento" parent="." index="5"]
+velocidad = 60.0
+
+[node name="Animador" parent="." index="6"]
+espejar_sin_direccion = false
+
+[node name="Vida" parent="." index="7"]
+vida_max = 20
+invulnerabilidad = 0.25
+
+[node name="Deteccion" parent="." index="8"]
+radio_vision = 2000.0
+radio_perder = 3000.0
+
+[node name="Charla" parent="." instance=ExtResource("5_dia")]
+posicion_burbuja = Vector2(0, -92)
+
+[node name="Forma" type="CollisionShape2D" parent="Charla"]
+position = Vector2(0, -8)
+shape = SubResource("Shape_charla")
+
+[node name="SonidoRugido" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_rugido")
+pitch_scale = 0.7
+bus = &"SFX"
+max_distance = 600.0
+
+[node name="SonidoEmbestida" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_embestida")
+pitch_scale = 0.8
+bus = &"SFX"
+max_distance = 600.0
+
+[node name="SonidoChoque" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_choque")
+bus = &"SFX"
+max_distance = 600.0
+
+[node name="SonidoMordida" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_mordida")
+pitch_scale = 0.6
+bus = &"SFX"
+max_distance = 600.0
+
+[node name="SonidoFuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_fuego")
+pitch_scale = 0.7
+bus = &"SFX"
+max_distance = 600.0
+
+[node name="SonidoExplosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sfx_explosion")
+bus = &"SFX"
+max_distance = 600.0

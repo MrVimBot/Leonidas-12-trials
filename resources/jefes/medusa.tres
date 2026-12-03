@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AccesoJefe" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/acceso_jefe.gd" id="1_acc"]
+[ext_resource type="Resource" path="res://resources/jefes/inicio.tres" id="2_ant"]
+
+[resource]
+script = ExtResource("1_acc")
+anterior = ExtResource("2_ant")
+zona = "res://scenes/levels/cueva_jefe.tscn"
+entrada = "desde_cueva"

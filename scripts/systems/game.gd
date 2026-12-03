@@ -75,6 +75,7 @@ var _escena_actual: PackedScene = null
 @onready var fundido: ColorRect = $Transicion/Fundido
 @onready var modo_barco: ModoBarco = $ModoBarco
 @onready var pantalla_game_over: PantallaGameOver = $PantallaGameOver
+@onready var pantalla_fin: PantallaFin = $PantallaFin
 @onready var precarga: PrecargaZonas = $PrecargaZonas
 
 
@@ -163,6 +164,22 @@ func terminar_jefe() -> void:
 		return
 	_jefe = null
 	jefe_termino.emit()
+
+
+## Final de la demo: Leonidas cruza las puertas del Inframundo tras vencer a Cancerbero
+## (`EscenaCancerbero`). Guarda la partida (para que «Continuar» enseñe el progreso; al cargarla
+## se vuelve a la entrada de la arena, no a las puertas; en `EstadoJuego.modo_jefes` no guarda) y
+## abre `PantallaFin`.
+func terminar_juego() -> void:
+	if _cambiando or pantalla_fin.abierta:
+		return
+	_cambiando = true
+	jugador.bloquear(&"fin")
+	var datos := datos_guardado()
+	datos.posicion = Vector2.INF # a la entrada: en las puertas volvería a terminar
+	EstadoJuego.guardar(datos)
+	Musica.detener()
+	pantalla_fin.mostrar()
 
 
 ## Pone al jugador en `pos` (partida cargada): ahí reaparece si muere y ahí va la cámara.

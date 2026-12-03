@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://dyt5sd8ood76a"]
+
+[ext_resource type="Script" path="res://scripts/systems/zona.gd" id="1_8rfsd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nivel4/pasillo_cancerbero.png" id="2_njcyl"]
+[ext_resource type="TileSet" path="res://resources/tilesets/naturaleza.tres" id="3_7fyle"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/escena_llegada_inframundo.tscn" id="4_s8yq8"]
+[ext_resource type="Script" path="res://scripts/systems/salida_zona.gd" id="5_ljp4v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7a1q"]
+size = Vector2(600, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa7j1"]
+size = Vector2(600, 268)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4smuk"]
+size = Vector2(16, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3qyg"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blxk6"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mglfx"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p2gl"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g8nu6"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7geqh"]
+size = Vector2(24, 46)
+
+[node name="PasilloCancerbero" type="Node2D" unique_id=669046017 node_paths=PackedStringArray("suelo")]
+y_sort_enabled = true
+script = ExtResource("1_8rfsd")
+nombre_zona = "Pasillo del Inframundo"
+limites_camara = Rect2i(0, 169, 600, 270)
+suelo = NodePath("Suelo")
+metadata/editada_a_mano = true
+
+[node name="Mapa" type="Node2D" parent="." unique_id=82590873]
+z_index = -1
+
+[node name="FondoNegro" type="Polygon2D" parent="Mapa" unique_id=1941318642]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-200, -200, 800, -200, 800, 800, -200, 800)
+
+[node name="PasilloCancerbero" type="Sprite2D" parent="Mapa" unique_id=244912691]
+scale = Vector2(2, 2)
+texture = ExtResource("2_njcyl")
+centered = false
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=652040919]
+z_index = -1
+tile_set = ExtResource("3_7fyle")
+
+[node name="Objetos" type="Node2D" parent="." unique_id=646996587]
+y_sort_enabled = true
+
+[node name="Eventos" type="Node2D" parent="Objetos" unique_id=594539810]
+y_sort_enabled = true
+
+[node name="LlegadaInframundo" parent="Objetos/Eventos" unique_id=428654516 instance=ExtResource("4_s8yq8")]
+position = Vector2(48, 304)
+
+[node name="Entradas" type="Node2D" parent="." unique_id=1604329143]
+
+[node name="inicio" type="Marker2D" parent="Entradas" unique_id=1687580666]
+position = Vector2(48, 304)
+
+[node name="desde_laberinto" type="Marker2D" parent="Entradas" unique_id=2129236936]
+position = Vector2(48, 304)
+
+[node name="desde_arena" type="Marker2D" parent="Entradas" unique_id=943633973]
+position = Vector2(500, 304)
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1810164452]
+collision_mask = 0
+
+[node name="Norte" type="CollisionShape2D" parent="Limites" unique_id=2052949287]
+position = Vector2(300, 140)
+shape = SubResource("RectangleShape2D_g7a1q")
+
+[node name="Sur" type="CollisionShape2D" parent="Limites" unique_id=327757192]
+position = Vector2(300, 466)
+shape = SubResource("RectangleShape2D_pa7j1")
+
+[node name="Oeste" type="CollisionShape2D" parent="Limites" unique_id=508195633]
+position = Vector2(8, 300)
+shape = SubResource("RectangleShape2D_4smuk")
+
+[node name="Este" type="CollisionShape2D" parent="Limites" unique_id=2117939258]
+position = Vector2(580, 300)
+shape = SubResource("RectangleShape2D_d3qyg")
+
+[node name="Pebetero1" type="CollisionShape2D" parent="Limites" unique_id=2107907946]
+position = Vector2(34, 326)
+shape = SubResource("RectangleShape2D_blxk6")
+
+[node name="Pebetero2" type="CollisionShape2D" parent="Limites" unique_id=20951863]
+position = Vector2(174, 326)
+shape = SubResource("RectangleShape2D_mglfx")
+
+[node name="Pebetero3" type="CollisionShape2D" parent="Limites" unique_id=1299195427]
+position = Vector2(346, 326)
+shape = SubResource("RectangleShape2D_2p2gl")
+
+[node name="Pebetero4" type="CollisionShape2D" parent="Limites" unique_id=1265855538]
+position = Vector2(500, 326)
+shape = SubResource("RectangleShape2D_g8nu6")
+
+[node name="SalidaArena" type="Area2D" parent="." unique_id=1698344478]
+position = Vector2(548, 303)
+script = ExtResource("5_ljp4v")
+zona_destino = "res://scenes/levels/arena_cancerbero.tscn"
+entrada_destino = "desde_pasillo"
+
+[node name="Forma" type="CollisionShape2D" parent="SalidaArena" unique_id=889628473]
+shape = SubResource("RectangleShape2D_7geqh")

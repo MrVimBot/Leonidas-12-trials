@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Dialogo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialogo.gd" id="1_dia"]
+
+[resource]
+script = ExtResource("1_dia")
+texto = "# PROVISIONAL. Al entrar en la arena (EscenaCancerbero).
+Cancerbero: ¿Un mortal? ¿Y vivo? Hace siglos que nadie se atreve a bajar hasta aquí.
+Cancerbero: Soy Cancerbero, guardián de las puertas del Inframundo.
+Cancerbero: Tres cabezas, tres colmillos... y ninguna salida para ti.
+Leonidas: No vengo a quedarme. Busco a Ares, y esas puertas me llevan hasta él.
+Cancerbero: Entonces tendrás que pasar sobre mí. ¡GRRRAAAH!
+"

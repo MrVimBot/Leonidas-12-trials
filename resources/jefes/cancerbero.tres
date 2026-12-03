@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AccesoJefe" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/acceso_jefe.gd" id="1_acc"]
+[ext_resource type="Resource" path="res://resources/jefes/minotauro.tres" id="2_ant"]
+
+[resource]
+script = ExtResource("1_acc")
+anterior = ExtResource("2_ant")
+zona = "res://scenes/levels/arena_cancerbero.tscn"
+entrada = "desde_pasillo"
+objetos = Dictionary[StringName, int]({
+&"cuerno": 1,
+&"cuerno_minotauro": 1
+})
+progreso = Dictionary[StringName, Variant]({
+&"minotauro_derrotado": true,
+&"inframundo_visto": true,
+&"jefes_derrotados": 2,
+&"corazones_extra": 2
+})
+misiones_completadas = Array[StringName]([&"derrotar_minotauro"])
+misiones_activas = Array[StringName]([&"derrotar_cancerbero"])
+cofres_abiertos = Array[StringName]([&"laberinto/CofreCuerno"])
