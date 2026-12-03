@@ -141,9 +141,10 @@ Pirueta: Espacio / K
 Interactuar: E / L
 Libro: I
 Cambiar página: Q / R
-Pausa: Esc"
+Pausa: Esc
+Pantalla completa: F11"
 
-[node name="ListaMando" type="GridContainer" parent="Raiz/Centro/PanelControles/VBox"]
+[node name="ListaMando" type="GridContainer" parent="Raiz/Centro/PanelControles/VBox" unique_id=181889083]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -151,75 +152,75 @@ theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 2
 columns = 2
 
-[node name="NombreMoverse" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombreMoverse" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=747624527]
 layout_mode = 2
 text = "Moverse"
 
-[node name="IconosMoverse" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="IconosMoverse" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1127503257]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="IconoMoverse_1" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosMoverse" instance=ExtResource("3_ico")]
+[node name="IconoMoverse_1" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosMoverse" unique_id=303081009 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "ps5/l_stick"
 
-[node name="IconoMoverse_2" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosMoverse" instance=ExtResource("3_ico")]
+[node name="IconoMoverse_2" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosMoverse" unique_id=1931138927 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "ps5/dpad"
 
-[node name="NombreAtacar" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombreAtacar" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1881774850]
 layout_mode = 2
 text = "Atacar"
 
-[node name="IconoAtacar" parent="Raiz/Centro/PanelControles/VBox/ListaMando" instance=ExtResource("3_ico")]
+[node name="IconoAtacar" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=635079506 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "atacar"
 
-[node name="NombrePirueta" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombrePirueta" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=501823907]
 layout_mode = 2
 text = "Pirueta"
 
-[node name="IconoPirueta" parent="Raiz/Centro/PanelControles/VBox/ListaMando" instance=ExtResource("3_ico")]
+[node name="IconoPirueta" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=159566413 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "pirueta"
 
-[node name="NombreInteractuar" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombreInteractuar" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1532608764]
 layout_mode = 2
 text = "Interactuar"
 
-[node name="IconoInteractuar" parent="Raiz/Centro/PanelControles/VBox/ListaMando" instance=ExtResource("3_ico")]
+[node name="IconoInteractuar" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1169726910 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "interactuar"
 
-[node name="NombreLibro" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombreLibro" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=572985220]
 layout_mode = 2
 text = "Libro"
 
-[node name="IconoLibro" parent="Raiz/Centro/PanelControles/VBox/ListaMando" instance=ExtResource("3_ico")]
+[node name="IconoLibro" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=354540107 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "ps5/touch_pad"
 
-[node name="NombrePaginas" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombrePaginas" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=571364887]
 layout_mode = 2
 text = "Cambiar página"
 
-[node name="IconosPaginas" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="IconosPaginas" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=369568788]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="IconoPaginas_1" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosPaginas" instance=ExtResource("3_ico")]
+[node name="IconoPaginas_1" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosPaginas" unique_id=44696697 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "pagina_anterior"
 
-[node name="IconoPaginas_2" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosPaginas" instance=ExtResource("3_ico")]
+[node name="IconoPaginas_2" parent="Raiz/Centro/PanelControles/VBox/ListaMando/IconosPaginas" unique_id=1711179505 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "pagina_siguiente"
 
-[node name="NombrePausa" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando"]
+[node name="NombrePausa" type="Label" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1498164360]
 layout_mode = 2
 text = "Pausa"
 
-[node name="IconoPausa" parent="Raiz/Centro/PanelControles/VBox/ListaMando" instance=ExtResource("3_ico")]
+[node name="IconoPausa" parent="Raiz/Centro/PanelControles/VBox/ListaMando" unique_id=1392664797 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "pausa"
 
@@ -230,19 +231,19 @@ layout_mode = 2
 text = "Esc: volver"
 horizontal_alignment = 1
 
-[node name="PieMando" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox"]
+[node name="PieMando" type="HBoxContainer" parent="Raiz/Centro/PanelControles/VBox" unique_id=1560279241]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 4
+alignment = 1
 
-[node name="Icono" parent="Raiz/Centro/PanelControles/VBox/PieMando" instance=ExtResource("3_ico")]
+[node name="Icono" parent="Raiz/Centro/PanelControles/VBox/PieMando" unique_id=889225912 instance=ExtResource("3_ico")]
 layout_mode = 2
 ruta = "ps5/circle"
 
-[node name="Texto" type="Label" parent="Raiz/Centro/PanelControles/VBox/PieMando"]
+[node name="Texto" type="Label" parent="Raiz/Centro/PanelControles/VBox/PieMando" unique_id=328468086]
 layout_mode = 2
 text = "volver"
 

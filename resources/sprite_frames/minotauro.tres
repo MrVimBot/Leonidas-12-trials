@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cmchla4xmjfnc"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/pintados/minotauro/atacar.png" id="1_jcr48"]
-[ext_resource type="Texture2D" path="res://assets/sprites/pintados/minotauro/caminar.png" id="2_s1cmj"]
-[ext_resource type="Texture2D" path="res://assets/sprites/pintados/minotauro/parado.png" id="3_ra3i3"]
+[ext_resource type="Texture2D" uid="uid://bbn7angmgwjj6" path="res://assets/sprites/pintados/minotauro/atacar.png" id="1_jcr48"]
+[ext_resource type="Texture2D" uid="uid://w8xcimqkx1fj" path="res://assets/sprites/pintados/minotauro/caminar.png" id="2_s1cmj"]
+[ext_resource type="Texture2D" uid="uid://dogtekdy8wrdv" path="res://assets/sprites/pintados/minotauro/parado.png" id="3_ra3i3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2ue3"]
 atlas = ExtResource("1_jcr48")
