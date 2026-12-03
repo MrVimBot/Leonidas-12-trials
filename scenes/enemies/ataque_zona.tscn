@@ -17,6 +17,8 @@ monitoring = false
 monitorable = false
 script = ExtResource("2_hit")
 activo = false
+por_los_pies = true
+margen_pies = 3.0
 
 [node name="Forma" type="CollisionShape2D" parent="Golpe"]
 shape = SubResource("Shape_zona")

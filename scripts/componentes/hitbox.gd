@@ -28,6 +28,13 @@ signal golpeo(objetivo: Node)
 		activo = valor
 ## Si es true golpea en cada tick mientras haya contacto, en vez de una vez por activación.
 @export var continuo: bool = false
+## Ataques en el suelo (fuego, explosiones, zonas avisadas): solo golpea si los PIES del
+## objetivo (la posición del nodo padre de su Hurtbox) caen dentro de alguna forma. Sin esto
+## cuenta todo el cuerpo y una franja de fuego quema a Leonidas con los pies fuera, porque su
+## Hurtbox sube hasta la cabeza (vista cenital: lo de arriba en pantalla no está en el suelo).
+@export var por_los_pies: bool = false
+## Con `por_los_pies`: píxeles que se encoge cada forma (perdona rozar el borde dibujado).
+@export var margen_pies: float = 0.0
 
 var _golpeados: Array[Node] = []
 ## Consultas reutilizadas: CollisionShape2D -> PhysicsShapeQueryParameters2D.
@@ -60,6 +67,8 @@ func _physics_process(_delta: float) -> void:
 func _golpear(objetivo: Node) -> void:
 	if not objetivo.has_method(&"recibir_golpe") or objetivo == owner:
 		return
+	if por_los_pies and not _pies_dentro(objetivo):
+		return
 	if not continuo:
 		if objetivo in _golpeados:
 			return
@@ -67,6 +76,27 @@ func _golpear(objetivo: Node) -> void:
 	# Duck typing a propósito: Hurtbox, ObjetoAgarrable, Decorado y arbustos lo implementan.
 	objetivo.call(&"recibir_golpe", danio, global_position)
 	golpeo.emit(objetivo)
+
+
+## ¿Los pies de `objetivo` (la posición global de su padre, o la suya) caen dentro de alguna
+## forma, encogida `margen_pies`? Rectángulos y círculos (las formas de los ataques de suelo).
+func _pies_dentro(objetivo: Node) -> bool:
+	var dueno := objetivo.get_parent() as Node2D
+	if dueno == null:
+		dueno = objetivo as Node2D
+	if dueno == null:
+		return true
+	for c in get_children():
+		var forma := c as CollisionShape2D
+		if forma == null or forma.disabled or forma.shape == null:
+			continue
+		var local := forma.global_transform.affine_inverse() * dueno.global_position
+		if forma.shape is CircleShape2D:
+			if local.length() <= (forma.shape as CircleShape2D).radius - margen_pies:
+				return true
+		elif forma.shape.get_rect().grow(-margen_pies).has_point(local):
+			return true
+	return false
 
 
 ## Qué tocan ahora las formas de `area` en las capas de `mascara` (máx. 16 por forma, sin

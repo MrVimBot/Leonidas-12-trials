@@ -8,6 +8,8 @@ extends Node2D
 ## Fases: AVISO (la zona parpadea cada vez más deprisa, sin daño) → ACTIVO (el `Golpe` está
 ## encendido y se dibuja el efecto: llamas o explosión) → se desvanece y se libera.
 ## La voltereta lo esquiva sin hacer nada aquí: el jugador es invulnerable mientras rueda.
+## El `Golpe` va `por_los_pies` (con `margen_pies` 3): solo daña si los pies de Leonidas pisan la
+## zona dibujada, no si la roza con la cabeza.
 ##
 ## Formas: RECTANGULO (`tamano`, centrado en el nodo; se puede girar con `rotation`) o CIRCULO
 ## (`radio`). La forma del `Golpe` se crea en `_ready` a partir de esos valores: cada ataque
