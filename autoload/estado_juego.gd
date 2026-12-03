@@ -44,6 +44,7 @@ const MISION_IR_AL_TEMPLO := &"ir_al_templo"
 const MISION_DERROTAR_MEDUSA := &"derrotar_medusa"
 const MISION_REGRESAR_CON_SABIOS := &"regresar_con_sabios"
 const MISION_DERROTAR_MINOTAURO := &"derrotar_minotauro"
+const MISION_DERROTAR_CANCERBERO := &"derrotar_cancerbero"
 
 ## Progreso que se guarda en la sección "progreso": nombre de la variable → valor inicial.
 ## `reiniciar()`, `guardar()` y `cargar()` la recorren: una bandera nueva solo se declara
@@ -58,6 +59,8 @@ const PROGRESO := {
 	&"corazones_extra": 0,
 	&"medusa_derrotada": false,
 	&"minotauro_derrotado": false,
+	&"inframundo_visto": false,
+	&"cancerbero_derrotado": false,
 }
 
 ## Dónde se guarda la partida (variable para poder probar sin tocar la real).
@@ -90,6 +93,11 @@ var medusa_derrotada := false
 ## Minotauro vencido (escena del laberinto, `EscenaMinotauro`): al volver al laberinto no hay
 ## combate, las rejas siguen abiertas y la luz encendida.
 var minotauro_derrotado := false
+## Ya cayó al Inframundo (nivel 4) una vez: `EscenaLlegadaInframundo` no repite su diálogo.
+var inframundo_visto := false
+## Cancerbero vencido (`EscenaCancerbero`): al volver a la arena no hay combate y las puertas
+## del Inframundo siguen abiertas.
+var cancerbero_derrotado := false
 ## Cofres ya abiertos (`Cofre.clave()`: zona/nombre del nodo). No va en PROGRESO: es una lista,
 ## y las constantes de PROGRESO se copian tal cual (una lista constante sería de solo lectura).
 var cofres_abiertos: Array[StringName] = []

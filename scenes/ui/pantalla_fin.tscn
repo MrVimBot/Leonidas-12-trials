@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pantalla_fin.gd" id="1_fin"]
+
+[node name="PantallaFin" type="CanvasLayer"]
+process_mode = 3
+layer = 30
+script = ExtResource("1_fin")
+
+[node name="Negro" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Centro" type="CenterContainer" parent="Negro"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Negro/Centro"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Lineas" type="VBoxContainer" parent="Negro/Centro/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Puertas" type="Label" parent="Negro/Centro/VBox/Lineas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.78, 1)
+text = "Las puertas del Inframundo se abren..."
+horizontal_alignment = 1
+
+[node name="Ares" type="Label" parent="Negro/Centro/VBox/Lineas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.78, 1)
+text = "Al otro lado, Ares espera a Leonidas."
+horizontal_alignment = 1
+
+[node name="Hueco" type="Control" parent="Negro/Centro/VBox/Lineas"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="Continuara" type="Label" parent="Negro/Centro/VBox/Lineas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.35, 0.2, 1)
+text = "Continuará..."
+horizontal_alignment = 1
+
+[node name="Gracias" type="Label" parent="Negro/Centro/VBox/Lineas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.78, 1)
+text = "¡Gracias por jugar!"
+horizontal_alignment = 1
+
+[node name="Aviso" type="Label" parent="Negro/Centro/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.55, 0.5, 1)
+text = "{interactuar} Créditos"
+horizontal_alignment = 1

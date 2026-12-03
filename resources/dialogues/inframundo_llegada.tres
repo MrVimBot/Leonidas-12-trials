@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Dialogo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialogo.gd" id="1_dia"]
+
+[resource]
+script = ExtResource("1_dia")
+texto = "# PROVISIONAL. Al caer al Inframundo por primera vez (pasillo_cancerbero).
+Leonidas: ¡Aaah! ¿Dónde... dónde estoy?
+Leonidas: Este calor, estas llamas... ¡Es el Inframundo!
+Leonidas: Al fondo hay una puerta. Algo me dice que no estará sin vigilancia.
+"

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cinematics/escena_cancerbero.gd" id="1_esc"]
+[ext_resource type="Resource" path="res://resources/dialogues/cancerbero_encuentro.tres" id="2_enc"]
+[ext_resource type="Resource" path="res://resources/dialogues/cancerbero_derrota.tres" id="3_der"]
+[ext_resource type="Resource" path="res://resources/dialogues/cancerbero_recordatorio.tres" id="4_rec"]
+
+[sub_resource type="RectangleShape2D" id="Forma_disparador"]
+size = Vector2(528, 260)
+
+[sub_resource type="RectangleShape2D" id="Forma_salida"]
+size = Vector2(36, 12)
+
+[node name="EscenaCancerbero" type="Node2D"]
+script = ExtResource("1_esc")
+dialogo_encuentro = ExtResource("2_enc")
+dialogo_derrota = ExtResource("3_der")
+dialogo_recordatorio = ExtResource("4_rec")
+
+[node name="Disparador" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Disparador"]
+position = Vector2(0, 6)
+shape = SubResource("Forma_disparador")
+
+[node name="PuntoLeonidas" type="Marker2D" parent="."]
+position = Vector2(0, 44)
+
+[node name="PuertasAbiertas" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.07, 0.015, 0.03, 1)
+polygon = PackedVector2Array(-18, -120, -18, -158, -14, -164, -6, -168, 6, -168, 14, -164, 18, -158, 18, -120)
+
+[node name="Resplandor" type="Polygon2D" parent="PuertasAbiertas"]
+color = Color(0.85, 0.22, 0.08, 0.55)
+polygon = PackedVector2Array(-12, -120, -12, -150, -6, -156, 6, -156, 12, -150, 12, -120)
+
+[node name="SalidaPuertas" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="SalidaPuertas"]
+position = Vector2(0, -116)
+shape = SubResource("Forma_salida")

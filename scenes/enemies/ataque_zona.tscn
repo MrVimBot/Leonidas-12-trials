@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ataque_zona.gd" id="1_ata"]
+[ext_resource type="Script" uid="uid://bxctubtneamkl" path="res://scripts/componentes/hitbox.gd" id="2_hit"]
+
+[sub_resource type="RectangleShape2D" id="Shape_zona"]
+size = Vector2(32, 16)
+
+[node name="AtaqueZona" type="Node2D"]
+z_index = -1
+script = ExtResource("1_ata")
+
+[node name="Golpe" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("2_hit")
+activo = false
+
+[node name="Forma" type="CollisionShape2D" parent="Golpe"]
+shape = SubResource("Shape_zona")

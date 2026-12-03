@@ -8,7 +8,8 @@ extends SceneTree
 ## metadato (y se pierden los retoques).
 ##
 ## Se entra por ARRIBA (desde la orilla sur de la isla de Medusa) y la salida es el hueco de ABAJO
-## A LA IZQUIERDA (fin de la demo). Las dos llevan reja (se cierran al empezar el combate).
+## A LA IZQUIERDA (portal al Inframundo, nivel 4: cerrada hasta vencer al Minotauro). Las dos
+## llevan reja (se cierran al empezar el combate).
 
 const Constructor := preload("res://tools/zonas/constructor_zona.gd")
 const ZonaPintada := preload("res://tools/zonas/zona_pintada.gd")
@@ -23,7 +24,7 @@ const MINOTAURO := "res://scenes/enemies/minotauro.tscn"
 const REJA := "res://scenes/entorno/reja.tscn"
 const ESCENA := "res://scenes/cinematics/escena_minotauro.tscn"
 const BARRERA := "res://scenes/entorno/barrera_mision.tscn"
-const DIALOGO_FIN := "res://resources/dialogues/leonidas_fin_demo.tres"
+const DIALOGO_FIN := "res://resources/dialogues/leonidas_inframundo_cerrado.tres"
 const LUZ := "res://scripts/entorno/luz_antorcha.gd"
 const TEXTURA_LUZ := "res://resources/luces/luz_radial.tres"
 
@@ -40,6 +41,10 @@ const ANCHO_REJA_NORTE := 88.0 # el hueco mide 448–529: un poco de más a cada
 const REJA_SUR := Vector2(145, 512)
 const ANCHO_REJA_SUR := 50.0
 const FIN_DEMO := Rect2(127, 516, 38, 12)
+## Detrás de la barrera: el portal al Inframundo (pasillo_cancerbero). El suelo acaba en y 536 y
+## la cámara (y el verificador) en y 532; empieza dentro de la barrera (516–528), que, cerrada,
+## para a Leonidas antes de que la pise.
+const SALIDA_INFRAMUNDO := Rect2(128, 520, 36, 12)
 ## Raíz de la escena del encuentro (la boca de la entrada) y adónde mira la cámara en la salida.
 const ESCENA_POS := Vector2(489, 100)
 const PUNTO_SALIDA := Vector2(145, 500)
@@ -116,6 +121,7 @@ func _montar() -> void:
 	z.entrada("desde_isla", DESDE_ISLA)
 	z.salida("SalidaIsla", SALIDA_ISLA.get_center(), SALIDA_ISLA.size, "isla", "desde_laberinto")
 	z.marcador("PuntoSalida", PUNTO_SALIDA)
+	z.salida("SalidaInframundo", SALIDA_INFRAMUNDO.get_center(), SALIDA_INFRAMUNDO.size, "pasillo_cancerbero", "desde_laberinto")
 
 	var cofre := z.instancia("Cofres", COFRE, COFRE_POS)
 	cofre.name = "CofreCuerno"
@@ -130,8 +136,8 @@ func _montar() -> void:
 	reja_sur.set("ancho", ANCHO_REJA_SUR)
 
 	var fin := z.instancia("Eventos", BARRERA, FIN_DEMO.get_center())
-	fin.name = "BarreraFinDemo"
-	fin.set("requisito", 3) # BarreraMision.Requisito.FIN_DEMO
+	fin.name = "BarreraInframundo"
+	fin.set("requisito", 4) # BarreraMision.Requisito.INFRAMUNDO
 	fin.set("dialogo", load(DIALOGO_FIN))
 	fin.set("dialogo_repetido", null)
 	fin.set("destello", false)

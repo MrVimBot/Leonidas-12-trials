@@ -21,7 +21,14 @@ const ZONAS := [
 	["Mar del sur", "Mar del sur", "Mar"],
 	["Orilla del laberinto", "Orilla sur", "Orilla"],
 	["Laberinto del Minotauro", "Laberinto", "Laberinto"],
+	["Inframundo", "Inframundo", "Inframundo"],
 ]
+## Zonas que comparten caja con otra (`nombre_zona` → primer campo de su caja en ZONAS): el
+## nivel 4 son dos zonas pequeñas y con una caja más el texto ya no cabría.
+const MISMA_CAJA := {
+	"Pasillo del Inframundo": "Inframundo",
+	"Arena de Cancerbero": "Inframundo",
+}
 ## Índices en ZONAS de los mares (se pintan de azul).
 const MARES := [4, 10]
 ## Columna de cajas dentro de la zona oscura de la página (px del lienzo).
@@ -55,7 +62,7 @@ func _zona_actual() -> int:
 	var game := Game.actual(self)
 	if game == null or game.zona_actual == null:
 		return -1
-	var nombre := game.zona_actual.nombre_zona
+	var nombre: String = MISMA_CAJA.get(game.zona_actual.nombre_zona, game.zona_actual.nombre_zona)
 	for i in ZONAS.size():
 		if ZONAS[i][0] == nombre:
 			return i

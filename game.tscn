@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://sxq53ya5dto6" path="res://resources/dialogues/tutorial_barco.tres" id="8_hve3p"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pantalla_game_over.tscn" id="9_vef74"]
 [ext_resource type="Script" uid="uid://cu7dx4gc1fxdf" path="res://scripts/systems/precarga_zonas.gd" id="10_hve3p"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pantalla_fin.tscn" id="11_fin"]
 
 [node name="Game" type="Node2D" unique_id=194216102 groups=["game"]]
 y_sort_enabled = true
@@ -53,6 +54,8 @@ camara = NodePath("../Camara")
 
 [node name="PrecargaZonas" type="Node" parent="." unique_id=1771314456]
 script = ExtResource("10_hve3p")
+
+[node name="PantallaFin" parent="." unique_id=1771314999 instance=ExtResource("11_fin")]
 
 [connection signal="jefe_empezo" from="." to="HUD" method="_al_empezar_jefe"]
 [connection signal="jefe_termino" from="." to="HUD" method="_al_terminar_jefe"]

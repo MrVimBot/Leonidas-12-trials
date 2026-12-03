@@ -36,6 +36,10 @@ extends Control
 ## Píxeles que se desplaza el texto de los créditos por pulsación de arriba/abajo.
 @export var paso_desplazamiento := 16
 
+## Al volver del final de la demo (`PantallaFin`) el menú se abre con los créditos a la vista.
+## Estática: la pone quien cambia de escena y este menú la consume en su `_ready`.
+static var abrir_creditos := false
+
 ## True mientras se ven los créditos.
 var viendo_creditos := false
 
@@ -78,6 +82,9 @@ func _ready() -> void:
 	botones.actualizar_marcas()
 	negro.color.a = 1.0
 	create_tween().tween_property(negro, ^"color:a", 0.0, duracion_fundido)
+	if abrir_creditos:
+		abrir_creditos = false
+		_mostrar_creditos()
 	_bajar_fondo()
 
 

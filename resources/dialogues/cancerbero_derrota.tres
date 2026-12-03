@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Dialogo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialogo.gd" id="1_dia"]
+
+[resource]
+script = ExtResource("1_dia")
+texto = "# PROVISIONAL. Cancerbero, agotado (Guión p. 121): Leonidas no lo mata y él acepta fingir su derrota.
+Cancerbero: Grrr... Basta... Mis tres cabezas ya no pueden más.
+Leonidas: No voy a hacerte daño. Solo necesito cruzar esas puertas.
+Cancerbero: ¿No me rematas? Eres un mortal muy extraño...
+Cancerbero: Escucha: si Ares se entera de que me venció un niño, me encadenará para siempre.
+Cancerbero: Le diré que te devoré. Tú finge que nunca pasaste por aquí.
+Leonidas: Trato hecho.
+Cancerbero: Pues date prisa. Las puertas del Inframundo están abiertas... por esta vez.
+"

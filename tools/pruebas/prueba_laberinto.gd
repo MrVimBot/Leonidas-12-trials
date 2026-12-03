@@ -12,11 +12,13 @@ extends "res://tools/pruebas/base_prueba.gd"
 ##    encuentro vuelve a empezar solo (se reaparece dentro del Disparador), con el cuerno visible.
 ## 5) Derrota de jefe: se queda de pie, diálogo, pose con el cuerno del Minotauro (en el inventario),
 ##    sin monedas; misión completada, `minotauro_derrotado`, corazón extra, rejas abiertas, luz.
-## 6) Guardar y cargar: sin escena ni Minotauro; la salida de abajo es el fin de la demo.
+## 6) Guardar y cargar: sin escena ni Minotauro; la salida de abajo lleva al Inframundo (nivel 4:
+##    lo demás lo prueba prueba_cancerbero.gd).
 
 const ISLA := "res://scenes/levels/isla.tscn"
 const LABERINTO := "res://scenes/levels/laberinto.tscn"
 const MAR_SUR := "res://scenes/levels/mar_minotauro.tscn"
+const PASILLO := "res://scenes/levels/pasillo_cancerbero.tscn"
 const Explorador := preload("res://tools/zonas/explorador.gd")
 ## Orilla sur de la cueva de la isla: dentro de la barrera (y fuera de la salida) y en la salida.
 const ORILLA_BARRERA := Vector2(2260, 900)
@@ -233,8 +235,5 @@ func ejecutar() -> void:
 		and zona.get_node_or_null(^"Objetos/Eventos/EscenaMinotauro") == null)
 	ok("6) sin diálogo ni bloqueo", not Dialogos.abierto and not j.esta_bloqueado())
 	j.global_position = HUECO_ABAJO
-	var fin := await esperar_hasta(func() -> bool: return Dialogos.abierto, 300)
-	ok("6) la salida de abajo es el fin de la demo", fin and (Dialogos as CajaDialogo).texto.text.length() > 0)
-	await cerrar_dialogos()
-	await esperar_normal()
-	ok("6) y Leonidas vuelve atrás", j.global_position.y < HUECO_ABAJO.y - 10.0, str(j.global_position))
+	var cae := await esperar_hasta(func() -> bool: return game.ruta_zona == PASILLO and not game.cambiando, 600)
+	ok("6) con el Minotauro vencido, la salida de abajo lleva al Inframundo", cae, game.ruta_zona)
