@@ -18,9 +18,16 @@ func _ready() -> void:
 	for b: Button in get_children():
 		b.set_meta(&"texto", b.text)
 		b.focus_entered.connect(_al_recibir_foco.bind(b))
-		b.mouse_entered.connect(b.grab_focus)
+		b.mouse_entered.connect(_al_pasar_raton.bind(b))
 		b.pressed.connect(SonidosUI.aceptar)
 	visibility_changed.connect(_al_cambiar_visibilidad)
+
+
+## Pasar el ratón = seleccionar, salvo en botones sin foco (desactivados, como «Ares» en Jefes,
+## o los bloqueados al salir de un menú): `grab_focus()` avisaría en la consola.
+func _al_pasar_raton(boton: Button) -> void:
+	if boton.focus_mode != Control.FOCUS_NONE:
+		boton.grab_focus()
 
 
 func _al_recibir_foco(boton: Button) -> void:

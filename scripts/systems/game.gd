@@ -168,7 +168,8 @@ func terminar_jefe() -> void:
 
 ## Final de la demo: Leonidas cruza las puertas del Inframundo tras vencer a Cancerbero
 ## (`EscenaCancerbero`). Guarda la partida (para que «Continuar» enseñe el progreso; al cargarla
-## se vuelve a la entrada de la arena, no a las puertas) y abre `PantallaFin`.
+## se vuelve a la entrada de la arena, no a las puertas; en `EstadoJuego.modo_jefes` no guarda) y
+## abre `PantallaFin`.
 func terminar_juego() -> void:
 	if _cambiando or pantalla_fin.abierta:
 		return

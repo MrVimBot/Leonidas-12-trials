@@ -332,7 +332,10 @@ func _guardar() -> void:
 	var hecho := game != null and EstadoJuego.guardar(game.datos_guardado())
 	if hecho:
 		SonidosUI.guardar()
-	_avisar(Pagina.GUARDAR, "¡Partida guardada!" if hecho else "No se pudo guardar.")
+	var aviso := "¡Partida guardada!" if hecho else "No se pudo guardar."
+	if EstadoJuego.modo_jefes: # partida de «Jefes» del menú: no pisa la de la historia
+		aviso = "En Jefes no se guarda."
+	_avisar(Pagina.GUARDAR, aviso)
 
 
 func _avisar(p: Pagina, texto: String) -> void:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AccesoJefe" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/acceso_jefe.gd" id="1_acc"]
+
+[resource]
+script = ExtResource("1_acc")
+objetos = Dictionary[StringName, int]({
+&"carta": 1,
+&"libro": 1,
+&"espada": 1
+})
+progreso = Dictionary[StringName, Variant]({
+&"mision_recibida": true,
+&"voltereta_aprendida": true,
+&"tutorial_barco_visto": true
+})
+misiones_completadas = Array[StringName]([&"ir_al_templo"])
+misiones_activas = Array[StringName]([&"derrotar_medusa"])

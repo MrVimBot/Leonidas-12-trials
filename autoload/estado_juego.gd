@@ -103,6 +103,10 @@ var cancerbero_derrotado := false
 var cofres_abiertos: Array[StringName] = []
 ## Lo pone Game mientras existe: el menú y la cinemática no cuentan como tiempo jugado.
 var contando_tiempo := false
+## Partida empezada desde «Jefes» del menú principal (`AccesoJefe.preparar()`): progreso fabricado
+## para ir directo a un jefe. No se guarda (`guardar()` se niega): no pisa la partida de la historia.
+## No va en PROGRESO (no se escribe en el archivo); `reiniciar()` y `cargar()` lo quitan.
+var modo_jefes := false
 
 ## Al cargar una partida: dónde debe empezar Game (zona, entrada, posición y vida). Game lo
 ## consume en su _ready y lo pone a null. null = partida nueva.
@@ -146,6 +150,7 @@ func _poner_a_cero() -> void:
 	for clave: StringName in PROGRESO:
 		set(clave, PROGRESO[clave])
 	lugar_cargado = null
+	modo_jefes = false
 
 
 func _avisar_restablecido() -> void:
@@ -285,7 +290,10 @@ func hay_partida() -> bool:
 
 ## Guarda la partida. `lugar` (zona, entrada, posición y vida) lo da quien llama: el libro
 ## se lo pregunta a `Game.datos_guardado()`. Al cargar se reaparece donde se guardó.
+## En `modo_jefes` no guarda y devuelve false.
 func guardar(lugar: DatosLugar) -> bool:
+	if modo_jefes:
+		return false
 	var cfg := ConfigFile.new()
 	cfg.set_value("lugar", "zona", lugar.zona)
 	cfg.set_value("lugar", "entrada", lugar.entrada)
